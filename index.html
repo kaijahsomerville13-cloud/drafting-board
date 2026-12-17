@@ -82,12 +82,12 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
  <h1>Drafting board <small>2D and 3D, inches</small></h1>
  <button id="bInst" class="pri" hidden>Install app</button>
  <button id="bNew">New</button>
- <button id="bOpen">Open DXF</button>
+ <button id="bOpen">Open DWG/DXF</button>
  <button id="bDxf" class="pri">Save DXF</button>
  <button id="bCopy">Copy DXF</button>
  <button id="bJson">Save project</button>
  <button id="bSvg">Export SVG</button>
- <input id="file" type="file" accept=".dxf,.json,.txt" hidden>
+ <input id="file" type="file" accept=".dxf,.dwg,.json,.txt" hidden>
 </header>
 <main>
  <nav id="tools" aria-label="Tools"></nav>
@@ -113,11 +113,13 @@ dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
    <dl class="kv"><dt><kbd>10,5</kbd></dt><dd>point at X 10, Y 5</dd><dt><kbd>@24,0</kbd></dt><dd>24" right of the last point</dd><dt><kbd>@36&lt;90</kbd></dt><dd>36" at 90 degrees</dd><dt><kbd>18</kbd></dt><dd>18" toward the cursor</dd><dt><kbd>@20,14</kbd></dt><dd>rectangle 20 wide by 14 high</dd></dl>
   </details>
   <details><summary>Commands and keys</summary>
-   <dl class="kv"><dt><kbd>L</kbd></dt><dd>Line</dd><dt><kbd>PL</kbd></dt><dd>Polyline (C closes)</dd><dt><kbd>REC</kbd></dt><dd>Rectangle</dd><dt><kbd>C</kbd></dt><dd>Circle (D12 for diameter)</dd><dt><kbd>A</kbd></dt><dd>Arc: center, start, end</dd><dt><kbd>T</kbd></dt><dd>Text</dd><dt><kbd>DIM</kbd></dt><dd>Dimension (H, V, A to force)</dd><dt><kbd>MEA</kbd></dt><dd>Measure distance</dd><dt><kbd>M</kbd> <kbd>CO</kbd></dt><dd>Move, Copy</dd><dt><kbd>RO</kbd> <kbd>MI</kbd></dt><dd>Rotate, Mirror</dd><dt><kbd>O</kbd></dt><dd>Offset</dd><dt><kbd>X</kbd> <kbd>E</kbd></dt><dd>Explode, Erase</dd><dt><kbd>Z</kbd></dt><dd>Zoom to fit</dd><dt><kbd>Enter</kbd></dt><dd>Finish, or repeat last command</dd><dt><kbd>Esc</kbd></dt><dd>Cancel</dd><dt><kbd>Ctrl Z</kbd></dt><dd>Undo (Ctrl Y redo)</dd><dt><kbd>F3 F7 F8 F9</kbd></dt><dd>Object snap, grid, ortho, snap</dd><dt>Mouse</dt><dd>Wheel zooms, middle button pans, right click is Enter</dd></dl>
+   <dl class="kv"><dt><kbd>L</kbd></dt><dd>Line</dd><dt><kbd>PL</kbd></dt><dd>Polyline (C closes)</dd><dt><kbd>REC</kbd></dt><dd>Rectangle</dd><dt><kbd>C</kbd></dt><dd>Circle (D12 for diameter)</dd><dt><kbd>A</kbd></dt><dd>Arc: center, start, end</dd><dt><kbd>T</kbd></dt><dd>Text</dd><dt><kbd>DIM</kbd></dt><dd>Dimension (H, V, A to force)</dd><dt><kbd>AD</kbd></dt><dd>Auto dimension (ADO: overall sizes only)</dd><dt><kbd>MEA</kbd></dt><dd>Measure distance</dd><dt><kbd>M</kbd> <kbd>CO</kbd></dt><dd>Move, Copy</dd><dt><kbd>RO</kbd> <kbd>MI</kbd></dt><dd>Rotate, Mirror</dd><dt><kbd>O</kbd></dt><dd>Offset</dd><dt><kbd>X</kbd> <kbd>E</kbd></dt><dd>Explode, Erase</dd><dt><kbd>Z</kbd></dt><dd>Zoom to fit</dd><dt><kbd>Enter</kbd></dt><dd>Finish, or repeat last command</dd><dt><kbd>Esc</kbd></dt><dd>Cancel</dd><dt><kbd>Ctrl Z</kbd></dt><dd>Undo (Ctrl Y redo)</dd><dt><kbd>F3 F7 F8 F9</kbd></dt><dd>Object snap, grid, ortho, snap</dd><dt>Mouse</dt><dd>Wheel zooms, middle button pans, right click is Enter</dd></dl>
   </details>
   <details><summary>3D and isometric views</summary>
-   <p>Give objects a height (in Selection, or in settings for new objects) and they become solid blocks. Elevation lifts them off the ground. Use the view buttons on the drawing: Iso SE, SW, NE and NW are standard isometric views, Front looks straight on. In 3D, drag to orbit, Shift drag or middle drag to pan, and wheel to zoom. Drawing and editing happen in Top view. If you draw front elevations, set "In 3D, this drawing is" to a front view so heights stand up correctly. Commands: TOP, ISO, FRONT.</p>
+   <p>Give objects a height (in Selection, or in settings for new objects) and they become solid blocks. Elevation lifts them off the ground. Use the view buttons on the drawing: Iso SE, SW, NE and NW are standard isometric views, Front looks straight on. In 3D, with Select: drag to orbit and click to pick objects. Shift drag or middle drag pans, wheel zooms. All drawing and editing tools also work in the iso views: points land on the drawing plane at the current elevation (set it under Drawing settings), and object snaps still work. If you draw front elevations, set "In 3D, this drawing is" to a front view so heights stand up correctly. Commands: TOP, ISO, FRONT.</p>
   </details>
+  <details><summary>Auto dimension</summary><p>Select objects (or nothing, for the whole drawing) and press Auto dim. It adds a chain of dimensions along the bottom and left at every distinct corner, overall width and height, and a diameter for each circle. Type ADO for overall sizes only. Ctrl Z takes them all off in one go.</p></details>
+  <details><summary>AutoCAD DWG files</summary><p>Open DWG/DXF reads AutoCAD .dwg files (R14 to 2018+ format) in the web app version. Lines, polylines, circles, arcs, text, blocks, dimensions, 3D faces and meshes come in and can be edited. 3D solids and surfaces (ACIS) can't be read and are skipped. The app can't write DWG: save as DXF, then open that in AutoCAD and use Save As DWG.</p></details>
   <details><summary>About DXF files</summary>
    <p>In the installed web app, Save DXF saves a .dxf file directly. Inside Claude, it saves a .zip with the .dxf inside, because only certain file types are allowed there; unzip it, or use Copy DXF. Files are AutoCAD R12 format in inches and open in AutoCAD and FreeCAD. Dimensions are saved as plain lines and text. Heights are saved as DXF thickness, so objects show as extruded in AutoCAD 3D views (extruded along Z, so a front-view drawing lies flat there). Save project keeps everything, dimensions included, for reopening here.</p>
   </details>
@@ -186,7 +188,7 @@ const inkC=()=>dark()?'#eef1fa':'#0b0f1a';
 const colOf=c=>pal()[c]||inkC();
 const selEnts=()=>D.ents.filter(e=>sel.has(e.id));
 function snapState(){return JSON.stringify({ents:D.ents,layers:D.layers,cur:D.cur})}
-function commit(fn){undo.push(snapState());if(undo.length>200)undo.shift();redo=[];fn();changed()}
+function commit(fn){undo.push(snapState());while(undo.length>(D.ents.length>2000?25:200))undo.shift();redo=[];fn();changed()}
 function restore(s){const o=JSON.parse(s);D.ents=o.ents;D.layers=o.layers;D.cur=o.cur;sel.clear();changed()}
 function doUndo(){if(!undo.length)return log('Nothing to undo');redo.push(snapState());restore(undo.pop());log('Undo')}
 function doRedo(){if(!redo.length)return log('Nothing to redo');undo.push(snapState());restore(redo.pop());log('Redo')}
@@ -203,6 +205,9 @@ function tcorners(e){const w=tw(e),x0=e.j?-w/2:0,c=Math.cos(e.rot*R),s=Math.sin(
 function arcEnds(e){return[add(e.c,[e.r*Math.cos(e.a0*R),e.r*Math.sin(e.a0*R)]),add(e.c,[e.r*Math.cos(e.a1*R),e.r*Math.sin(e.a1*R)])]}
 const sweep=e=>((e.a1-e.a0)%360+360)%360||360;
 const inArc=(e,a)=>((a-e.a0)%360+360)%360<=sweep(e)+1e-9;
+const MB=new WeakMap();
+function meshBB(e){let b=MB.get(e);if(!b){b=bbPts(e.v);MB.set(e,b)}return b}
+function meshEdges(e){const E=[];for(const f of e.f)for(let i=0;i<f.length;i++)E.push([f[i],f[(i+1)%f.length]]);for(const q of e.s)E.push(q);return E}
 function segs(e){if(e.t==='line')return[[e.a,e.b]];if(e.t==='pline'){const s=[];for(let i=1;i<e.p.length;i++)s.push([e.p[i-1],e.p[i]]);if(e.c&&e.p.length>2)s.push([e.p[e.p.length-1],e.p[0]]);return s}return[]}
 function dimG(e){const u=nrm(e.dir),n=perp(u),p1=add(e.a,mul(n,dot(sub(e.o,e.a),n))),p2=add(e.b,mul(n,dot(sub(e.o,e.b),n))),m=Math.abs(dot(sub(e.b,e.a),u));let ra=Math.atan2(u[1],u[0])/R;if(ra>90.01)ra-=180;if(ra<=-89.99)ra+=180;const rn=perp([Math.cos(ra*R),Math.sin(ra*R)]);return{p1,p2,m,ra,tp:add(mid(p1,p2),mul(rn,e.h*.35)),u,n}}
 function arrowPts(tip,d,h){const s=h*.9,w=s*.18,b=sub(tip,mul(d,s)),n=perp(d);return[tip,add(b,mul(n,w)),add(b,mul(n,-w))]}
@@ -210,9 +215,9 @@ function dimParts(e){const g=dimG(e),h=e.h,L=[],T=[];
  const ext=(a,p)=>{const v=sub(p,a),l=len(v);if(l<1e-9)return;const w=mul(v,1/l);L.push([add(a,mul(w,Math.min(h*.3,l))),add(p,mul(w,h*.5))])};
  ext(e.a,g.p1);ext(e.b,g.p2);L.push([g.p1,g.p2]);
  if(dist(g.p1,g.p2)>1e-9){const d=nrm(sub(g.p2,g.p1));T.push(arrowPts(g.p1,mul(d,-1),h),arrowPts(g.p2,d,h))}
- return{L,T,tx:{t:'text',s:fmt(g.m),p:g.tp,h,rot:g.ra,j:1}}}
+ return{L,T,tx:{t:'text',s:(e.pre||'')+fmt(g.m),p:g.tp,h,rot:g.ra,j:1}}}
 function bbPts(P){let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity;for(const p of P){a=Math.min(a,p[0]);b=Math.min(b,p[1]);c=Math.max(c,p[0]);d=Math.max(d,p[1])}return[a,b,c,d]}
-function bb(e){switch(e.t){case'line':return bbPts([e.a,e.b]);case'pline':return bbPts(e.p);case'circle':case'arc':return[e.c[0]-e.r,e.c[1]-e.r,e.c[0]+e.r,e.c[1]+e.r];case'text':return bbPts(tcorners(e));case'dim':{const q=dimParts(e);return bbPts([e.a,e.b,...q.L.flat(),...tcorners(q.tx)])}}return[0,0,0,0]}
+function bb(e){switch(e.t){case'line':return bbPts([e.a,e.b]);case'pline':return bbPts(e.p);case'circle':case'arc':return[e.c[0]-e.r,e.c[1]-e.r,e.c[0]+e.r,e.c[1]+e.r];case'text':return bbPts(tcorners(e));case'dim':{const q=dimParts(e);return bbPts([e.a,e.b,...q.L.flat(),...tcorners(q.tx)])}case'mesh':return meshBB(e)}return[0,0,0,0]}
 function extents(){const V2=D.ents.filter(vis);if(!V2.length)return null;return bbPts(V2.flatMap(e=>{const b=bb(e);return[[b[0],b[1]],[b[2],b[3]]]}))}
 function dSeg(p,a,b){const ab=sub(b,a),l2=dot(ab,ab);let t=l2?dot(sub(p,a),ab)/l2:0;t=Math.max(0,Math.min(1,t));return dist(p,add(a,mul(ab,t)))}
 function inPoly(p,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){if((P[i][1]>p[1])!==(P[j][1]>p[1])&&p[0]<(P[j][0]-P[i][0])*(p[1]-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c}return c}
@@ -221,7 +226,8 @@ function hitD(e,p){switch(e.t){
  case'circle':return Math.abs(dist(p,e.c)-e.r);
  case'arc':{if(inArc(e,ang(sub(p,e.c))))return Math.abs(dist(p,e.c)-e.r);const q=arcEnds(e);return Math.min(dist(p,q[0]),dist(p,q[1]))}
  case'text':return inPoly(p,tcorners(e))?0:Infinity;
- case'dim':{const q=dimParts(e);return inPoly(p,tcorners(q.tx))?0:Math.min(...q.L.map(s=>dSeg(p,s[0],s[1])))}}return Infinity}
+ case'dim':{const q=dimParts(e);return inPoly(p,tcorners(q.tx))?0:Math.min(...q.L.map(s=>dSeg(p,s[0],s[1])))}
+ case'mesh':{const b=meshBB(e),t=10/sc();if(p[0]<b[0]-t||p[0]>b[2]+t||p[1]<b[1]-t||p[1]>b[3]+t)return Infinity;let m=Infinity;for(const[a,c]of meshEdges(e))if(e.v[a]&&e.v[c])m=Math.min(m,dSeg(p,e.v[a],e.v[c]));return m}}return Infinity}
 function segX([a,b],[c,d]){const r=sub(b,a),s=sub(d,c),den=crs(r,s);if(Math.abs(den)<1e-12)return null;const t=crs(sub(c,a),s)/den,u=crs(sub(c,a),r)/den;return t>=-1e-9&&t<=1+1e-9&&u>=-1e-9&&u<=1+1e-9?add(a,mul(r,t)):null}
 function lineX([a,b],[c,d]){const r=sub(b,a),s=sub(d,c),den=crs(r,s);if(Math.abs(den)<1e-12)return null;return add(a,mul(r,crs(sub(c,a),s)/den))}
 function circX([a,b],e){const d=sub(b,a),f=sub(a,e.c),A=dot(d,d),B=2*dot(f,d),C=dot(f,f)-e.r*e.r;let q=B*B-4*A*C;if(q<0||!A)return[];q=Math.sqrt(q);return[(-B-q)/(2*A),(-B+q)/(2*A)].filter(t=>t>=0&&t<=1).map(t=>add(a,mul(d,t))).filter(p=>e.t==='circle'||inArc(e,ang(sub(p,e.c))))}
@@ -234,7 +240,8 @@ function xform(e,f,lin){const n=clone(e),refl=crs(lin([1,0]),lin([0,1]))<0;delet
   case'circle':n.c=f(e.c);break;
   case'arc':{const[s,t]=arcEnds(e),c=f(e.c),A0=ang(sub(f(s),c)),A1=ang(sub(f(t),c));n.c=c;if(refl){n.a0=A1;n.a1=A0}else{n.a0=A0;n.a1=A1}break}
   case'text':{n.p=f(e.p);let r=ang(lin([Math.cos(e.rot*R),Math.sin(e.rot*R)]));if(refl){if(r>90.01&&r<=270.01)r-=180}n.rot=+(((r%360)+360)%360).toFixed(6);break}
-  case'dim':n.a=f(e.a);n.b=f(e.b);n.o=f(e.o);n.dir=lin(e.dir);break}
+  case'dim':n.a=f(e.a);n.b=f(e.b);n.o=f(e.o);n.dir=lin(e.dir);break
+  case'mesh':n.v=e.v.map(q=>{const p=f([q[0],q[1]]);return[p[0],p[1],q[2]]});break}
  return n}
 const T_move=d=>[p=>add(p,d),v=>v];
 const T_rot=(b,th)=>{const c=Math.cos(th*R),s=Math.sin(th*R),r=v=>[v[0]*c-v[1]*s,v[0]*s+v[1]*c];return[p=>add(b,r(sub(p,b))),r]};
@@ -255,15 +262,16 @@ function explodeEnt(e){
  return null}
 
 /* ---------- view ---------- */
-const toS=p=>[(p[0]-V.x)*V.s+W/2,H/2-(p[1]-V.y)*V.s];
-const toW=(sx,sy)=>[(sx-W/2)/V.s+V.x,(H/2-sy)/V.s+V.y];
+const toS=(p,z)=>VM==='top'?[(p[0]-V.x)*V.s+W/2,H/2-(p[1]-V.y)*V.s]:pr3(W3(p,z??(D.z||0)));
+const toW=(sx,sy)=>VM==='top'?[(sx-W/2)/V.s+V.x,(H/2-sy)/V.s+V.y]:plane3(sx,sy);
+const sc=()=>VM==='top'?V.s:V3.s;
 function fit(){const B=extents();if(!B||!W){V={x:0,y:0,s:4};return draw()}const w=Math.max(B[2]-B[0],1),h=Math.max(B[3]-B[1],1);V.s=Math.min(W/w,H/h)*.86;V.x=(B[0]+B[2])/2;V.y=(B[1]+B[3])/2;store();draw()}
 function zoomBy(f,sx=W/2,sy=H/2){const a=toW(sx,sy);V.s=Math.min(5000,Math.max(5e-4,V.s*f));const b=toW(sx,sy);V.x+=a[0]-b[0];V.y+=a[1]-b[1];store();draw()}
 
 /* ---------- snapping ---------- */
 const SN={end:'Endpoint',mid:'Midpoint',cen:'Center',quad:'Quadrant',int:'Intersection',ins:'Insertion'};
-function osnapAt(sx,sy){const p=toW(sx,sy),tol=14/V.s;let best=null,bd=Infinity;
- const con=(q,k,pri)=>{const s=toS(q),d=Math.hypot(s[0]-sx,s[1]-sy);if(d<14&&d+pri<bd){bd=d+pri;best={p:q,k}}};
+function osnapAt(sx,sy){const p=toW(sx,sy),tol=14/sc();let best=null,bd=Infinity;
+ const con=(q,k,pri,z)=>{const s=toS(q,z),d=Math.hypot(s[0]-sx,s[1]-sy);if(d<14&&d+pri<bd){bd=d+pri;best={p:[q[0],q[1]],k}}};
  const near=D.ents.filter(e=>{if(!vis(e))return false;const b=bb(e);return p[0]>=b[0]-tol&&p[0]<=b[2]+tol&&p[1]>=b[1]-tol&&p[1]<=b[3]+tol});
  const S=[],C=[];
  for(const e of near){
@@ -271,7 +279,8 @@ function osnapAt(sx,sy){const p=toW(sx,sy),tol=14/V.s;let best=null,bd=Infinity;
   if(e.t==='circle'||e.t==='arc'){C.push(e);con(e.c,'cen',3);for(const a of[0,90,180,270])if(e.t==='circle'||inArc(e,a))con(add(e.c,[e.r*Math.cos(a*R),e.r*Math.sin(a*R)]),'quad',3);
    if(e.t==='arc'){const q=arcEnds(e);con(q[0],'end',0);con(q[1],'end',0);const m=e.a0+sweep(e)/2;con(add(e.c,[e.r*Math.cos(m*R),e.r*Math.sin(m*R)]),'mid',2)}}
   if(e.t==='text')con(e.p,'ins',3);
-  if(e.t==='dim'){con(e.a,'end',1);con(e.b,'end',1)}}
+  if(e.t==='dim'){con(e.a,'end',1);con(e.b,'end',1)}
+  if(e.t==='mesh'&&e.v.length<400)for(const q of e.v)con(q,'end',0,q[2])}
  for(let i=0;i<S.length;i++){for(let j=i+1;j<S.length;j++){const q=segX(S[i],S[j]);if(q)con(q,'int',1)}for(const c of C)circX(S[i],c).forEach(q=>con(q,'int',1))}
  return best}
 function lastPt(){if(['move','copy','rotate','mirror','meas','dim','line','pline','rect','circle','arc'].includes(tool))return pts[pts.length-1]||null;return null}
@@ -288,7 +297,7 @@ const TOOLS=[
  ['rect','Rect','M3 5h14v10H3z'],['circle','Circle','M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0M10 10h.01'],
  ['arc','Arc','M3 15A8 8 0 0 1 17 15'],['text','Text','M4 4h12M10 4v13M7 17h6'],
  ['g','Measure'],
- ['dim','Dimension','M2 6v8M18 6v8M2 10h16M2 10l3-2M2 10l3 2M18 10l-3-2M18 10l-3 2'],['meas','Measure','M2 14L13 3l5 5L7 19zM6 10l2 2M9 7l2 2'],
+ ['dim','Dimension','M2 6v8M18 6v8M2 10h16M2 10l3-2M2 10l3 2M18 10l-3-2M18 10l-3 2'],['meas','Measure','M2 14L13 3l5 5L7 19zM6 10l2 2M9 7l2 2'],['autodim','Auto dim','M2 4v12M18 4v12M2 16h16M2 16l3-2M18 16l-3-2M10 2l1.5 3 3 .5-2.2 2 .5 3L10 9l-2.8 1.5.5-3-2.2-2 3-.5z'],
  ['g','Modify'],
  ['move','Move','M10 2v16M2 10h16M10 2L8 4M10 2l2 2M10 18l-2-2M10 18l2-2M2 10l2-2M2 10l2 2M18 10l-2-2M18 10l-2 2M7 7h6v6H7z'],['copy','Copy','M7 7h10v10H7zM3 13V3h10'],
  ['rotate','Rotate','M16 6a7 7 0 1 0 1.5 5M16 2v4h-4'],['mirror','Mirror','M10 2v16M8 5L3 15h5zM12 5l5 10h-5z'],
@@ -298,13 +307,13 @@ const TOOLS=[
  ['undo','Undo','M7 4L3 8l4 4M3 8h9a5 5 0 0 1 0 10H8'],['redo','Redo','M13 4l4 4-4 4M17 8H8a5 5 0 0 0 0 10h4'],
  ['fit','Fit','M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4'],['zin','Zoom in','M9 4a5 5 0 1 0 0 10a5 5 0 1 0 0-10M13 13l4 4M7 9h4M9 7v4'],['zout','Zoom out','M9 4a5 5 0 1 0 0 10a5 5 0 1 0 0-10M13 13l4 4M7 9h4']];
 const TL=Object.fromEntries(TOOLS.filter(t=>t[0]!=='g').map(t=>[t[0],t[1]]));
-$('tools').innerHTML=TOOLS.map(([k,l,d])=>k==='g'?`<div class="gl">${l}</div>`:`<button data-t="${k}" title="${l}"><svg viewBox="0 0 20 20"><path d="${d}"/></svg>${l==='Dimension'?'Dim':l==='Zoom in'?'In':l==='Zoom out'?'Out':l}</button>`).join('');
-const ALIAS={L:'line',LINE:'line',PL:'pline',PLINE:'pline',REC:'rect',RECT:'rect',RECTANGLE:'rect',C:'circle',CIRCLE:'circle',A:'arc',ARC:'arc',T:'text',TEXT:'text',DT:'text',DIM:'dim',DLI:'dim',DAL:'dim',MEA:'meas',DI:'meas',DIST:'meas',MEASURE:'meas',M:'move',MOVE:'move',CO:'copy',CP:'copy',COPY:'copy',RO:'rotate',ROTATE:'rotate',MI:'mirror',MIRROR:'mirror',O:'offset',OFFSET:'offset',X:'explode',EXPLODE:'explode',E:'erase',ERASE:'erase',DEL:'erase',P:'pan',PAN:'pan',S:'sel',SELECT:'sel'};
+$('tools').innerHTML=TOOLS.map(([k,l,d])=>k==='g'?`<div class="gl">${l}</div>`:`<button data-t="${k}" title="${l}"><svg viewBox="0 0 20 20"><path d="${d}"/></svg>${l==='Dimension'?'Dim':l==='Zoom in'?'In':l==='Zoom out'?'Out':l==='Auto dim'?'Auto dim':l}</button>`).join('');
+const ALIAS={AD:'autodim',QDIM:'autodim',AUTODIM:'autodim',ADO:'autodimo',L:'line',LINE:'line',PL:'pline',PLINE:'pline',REC:'rect',RECT:'rect',RECTANGLE:'rect',C:'circle',CIRCLE:'circle',A:'arc',ARC:'arc',T:'text',TEXT:'text',DT:'text',DIM:'dim',DLI:'dim',DAL:'dim',MEA:'meas',DI:'meas',DIST:'meas',MEASURE:'meas',M:'move',MOVE:'move',CO:'copy',CP:'copy',COPY:'copy',RO:'rotate',ROTATE:'rotate',MI:'mirror',MIRROR:'mirror',O:'offset',OFFSET:'offset',X:'explode',EXPLODE:'explode',E:'erase',ERASE:'erase',DEL:'erase',P:'pan',PAN:'pan',S:'sel',SELECT:'sel'};
 const MOD=['move','copy','rotate','mirror','erase','explode'];
 
 function setTool(t){
- if(t==='undo')return doUndo();if(t==='redo')return doRedo();if(t==='fit')return VM==='top'?fit():fit3D();if(t==='zin')return VM==='top'?zoomBy(1.4):zoom3D(1.4);if(t==='zout')return VM==='top'?zoomBy(1/1.4):zoom3D(1/1.4);
- if(VM!=='top'&&!['sel','pan'].includes(t))setView('top');
+ if(t==='autodim')return autoDim('chain');if(t==='autodimo')return autoDim('overall');if(t==='undo')return doUndo();if(t==='redo')return doRedo();if(t==='fit')return VM==='top'?fit():fit3D();if(t==='zin')return VM==='top'?zoomBy(1.4):zoom3D(1.4);if(t==='zout')return VM==='top'?zoomBy(1/1.4):zoom3D(1/1.4);
+ if(edgeOn()&&!['sel','pan'].includes(t)&&!['undo','redo','fit','zin','zout'].includes(t)){setView('top');log('Switched to Top: the last view looked along the drawing plane')}
  pts=[];txtPt=null;offE=null;dimMode=null;meas=null;
  if(MOD.includes(t)){
   if(!sel.size){tool='sel';pending=t;ui();return}
@@ -389,7 +398,7 @@ function enterKey(){
 function escape(){if(tool==='sel'&&!pending){sel.clear()}if(tool==='pline'&&pts.length>=2){finishPline()}setTool('sel')}
 
 /* ---------- selection ---------- */
-function pickW(p){const tol=8/V.s;let best=null,bd=tol;for(let i=D.ents.length-1;i>=0;i--){const e=D.ents[i];if(!editable(e))continue;const d=hitD(e,p);if(d<bd){bd=d;best=e}}return best}
+function pickW(p){const tol=8/sc();let best=null,bd=tol;for(let i=D.ents.length-1;i>=0;i--){const e=D.ents[i];if(!editable(e))continue;const d=hitD(e,p);if(d<bd){bd=d;best=e}}return best}
 function segInRect([a,b],x0,y0,x1,y1){const ins=p=>p[0]>=x0&&p[0]<=x1&&p[1]>=y0&&p[1]<=y1;if(ins(a)||ins(b))return true;const C=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];for(let i=0;i<4;i++)if(segX([a,b],[C[i],C[(i+1)%4]]))return true;return false}
 function winSel(a,b,cross){const x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]),y0=Math.min(a[1],b[1]),y1=Math.max(a[1],b[1]);
  for(const e of D.ents){if(!editable(e))continue;const B=bb(e);const inside=B[0]>=x0&&B[2]<=x1&&B[1]>=y0&&B[3]<=y1;let hit=inside;
@@ -403,13 +412,15 @@ function pathE(e){cx.beginPath();switch(e.t){
  case'line':mv(e.a);ln(e.b);break;
  case'pline':e.p.forEach((q,i)=>i?ln(q):mv(q));if(e.c)cx.closePath();break;
  case'circle':{const c=toS(e.c);cx.moveTo(c[0]+e.r*V.s,c[1]);cx.arc(c[0],c[1],e.r*V.s,0,2*Math.PI);break}
- case'arc':{const c=toS(e.c);cx.arc(c[0],c[1],e.r*V.s,-e.a0*R,-(e.a0+sweep(e))*R,true);break}}}
-function drawText(t,color){const px=t.h*V.s;if(px<1.5)return;const q=toS(t.p);cx.save();cx.translate(q[0],q[1]);cx.rotate(-t.rot*R);cx.font=`${px}px ${TF}`;cx.textAlign=t.j?'center':'left';cx.textBaseline='alphabetic';cx.fillStyle=color;cx.fillText(t.s,0,0);cx.restore()}
-function drawE(e,color){cx.strokeStyle=color;cx.fillStyle=color;
+ case'arc':{const c=toS(e.c);cx.arc(c[0],c[1],e.r*V.s,-e.a0*R,-(e.a0+sweep(e))*R,true);break}
+ case'mesh':for(const[a,b]of meshEdges(e))if(e.v[a]&&e.v[b]){mv(e.v[a]);ln(e.v[b])}break}}
+function drawText(t,color){const px=t.h*sc();if(px<1.5)return;const q=toS(t.p);cx.save();cx.translate(q[0],q[1]);cx.rotate(-t.rot*R);cx.font=`${px}px ${TF}`;cx.textAlign=t.j?'center':'left';cx.textBaseline='alphabetic';cx.fillStyle=color;cx.fillText(t.s,0,0);cx.restore()}
+function drawE(e,color){if(VM!=='top')return drawE3(e,color);cx.strokeStyle=color;cx.fillStyle=color;
  if(e.t==='text')return drawText(e,color);
  if(e.t==='dim'){const q=dimParts(e);cx.beginPath();q.L.forEach(([a,b])=>{mv(a);ln(b)});cx.stroke();cx.save();cx.setLineDash([]);q.T.forEach(t=>{cx.beginPath();mv(t[0]);ln(t[1]);ln(t[2]);cx.closePath();cx.fill()});cx.restore();return drawText(q.tx,color)}
  pathE(e);cx.stroke()}
 function grips(e){switch(e.t){case'line':return[e.a,e.b,mid(e.a,e.b)];case'pline':return e.p;case'circle':return[e.c];case'arc':return[e.c,...arcEnds(e)];case'text':return[e.p];case'dim':return[e.a,e.b,dimG(e).tp]}return[]}
+const meshW=e=>e.v.map(q=>W3([q[0],q[1]],q[2]));
 function drawGrid(dk){let st=D.grid;while(st*V.s<9)st*=2;const maj=12%st===0&&12*V.s>=30?12:st*5;
  const a=toW(0,H),b=toW(W,0);cx.lineWidth=1;
  for(const[step,alpha]of[[st,dk?.07:.07],[maj,dk?.16:.15]]){if(step*V.s<9)continue;cx.strokeStyle=dk?`rgba(150,170,230,${alpha})`:`rgba(18,64,224,${alpha})`;cx.beginPath();
@@ -435,8 +446,9 @@ function render(){rq=0;if(VM!=='top')return render3D();const dk=dark(),acc=dk?'#
  if(tg.grid)drawGrid(dk);drawUCS();
  cx.lineCap='round';cx.lineJoin='round';
  for(const e of D.ents){if(!vis(e))continue;const s=sel.has(e.id),h=hover===e.id;cx.lineWidth=h?2.6:1.3;cx.setLineDash(s?[7,4]:[]);drawE(e,s?hl:colOf(lay(e.L).c))}
- cx.setLineDash([]);
- if(sel.size&&sel.size<400){cx.fillStyle=hl;for(const e of selEnts())for(const g of grips(e)){const s=toS(g);cx.fillRect(s[0]-3.5,s[1]-3.5,7,7)}}
+ overlays(dk,acc,hl)}
+function overlays(dk,acc,hl){cx.setLineDash([]);
+ if(sel.size&&sel.size<400){cx.fillStyle=hl;for(const e of selEnts())for(const g of grips(e)){const s=toS(g,e.z);cx.fillRect(s[0]-3.5,s[1]-3.5,7,7)}}
  cx.lineWidth=1.3;for(const g of ghostSet()){cx.setLineDash(g.dash?[4,4]:[]);drawE(g,acc)}cx.setLineDash([]);
  if(meas){cx.strokeStyle=acc;cx.lineWidth=2;cx.setLineDash([2,4]);cx.beginPath();mv(meas[0]);ln(meas[1]);cx.stroke();cx.setLineDash([]);const m=toS(mid(...meas));label(fmt(dist(...meas)),m[0]+8,m[1]-8,acc,dk)}
  if(drag?.sel&&drag.moved&&mouse){const x=Math.min(drag.sx,mouse.sx),y=Math.min(drag.sy,mouse.sy),w=Math.abs(mouse.sx-drag.sx),h=Math.abs(mouse.sy-drag.sy),crossing=mouse.sx<drag.sx;cx.fillStyle=crossing?'rgba(23,138,58,.12)':'rgba(18,64,224,.12)';cx.fillRect(x,y,w,h);cx.strokeStyle=crossing?'#178a3a':'#1240e0';cx.lineWidth=1;cx.setLineDash(crossing?[5,4]:[]);cx.strokeRect(x+.5,y+.5,w,h);cx.setLineDash([])}
@@ -456,6 +468,17 @@ const d3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],s3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2
 const LIGHT=n3([.3,-.6,.9]);
 function basis(){const a=V3.az*R,e=V3.el*R,d=[Math.cos(e)*Math.cos(a),Math.cos(e)*Math.sin(a),Math.sin(e)],r=[-Math.sin(a),Math.cos(a),0];return{d,r,u:x3(d,r)}}
 const W3=(p,h)=>D.up==='y'?[p[0],h,p[1]]:[p[0],p[1],h];
+let BAS=null;const B3=()=>{const k=V3.az+','+V3.el;if(!BAS||BAS.k!==k)BAS={k,...basis()};return BAS};
+function pr3(q){const{r,u}=B3();return[W/2+(d3(q,r)-V3.x)*V3.s,H/2-(d3(q,u)-V3.y)*V3.s]}
+const upAx=()=>D.up==='y'?1:2;
+const edgeOn=()=>VM!=='top'&&Math.abs(B3().d[upAx()])<.03;
+function plane3(sx,sy){const{d,r,u}=B3(),vx=(sx-W/2)/V3.s+V3.x,vy=-(sy-H/2)/V3.s+V3.y,P=[r[0]*vx+u[0]*vy,r[1]*vx+u[1]*vy,r[2]*vx+u[2]*vy],ax=upAx(),t=Math.abs(d[ax])<1e-6?0:((D.z||0)-P[ax])/d[ax],Q=[P[0]+t*d[0],P[1]+t*d[1],P[2]+t*d[2]];return ax===2?[Q[0],Q[1]]:[Q[0],Q[2]]}
+function drawE3(e,color){cx.strokeStyle=color;cx.fillStyle=color;const z=e.z||0;
+ const poly=(P,close,zz)=>{cx.beginPath();P.forEach((q,i)=>{const p=toS(q,zz);i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});if(close)cx.closePath();cx.stroke()};
+ if(e.t==='text'){const p=toS(e.p,z),px=e.h*V3.s;if(px<1.5)return;cx.font=`${px}px ${TF}`;cx.textAlign=e.j?'center':'left';cx.fillText(e.s,p[0],p[1]);cx.textAlign='left';return}
+ if(e.t==='dim'){const q=dimParts(e);q.L.forEach(l=>poly(l,0,z));q.T.forEach(t=>{cx.beginPath();t.forEach((p,i)=>{const k=toS(p,z);i?cx.lineTo(k[0],k[1]):cx.moveTo(k[0],k[1])});cx.closePath();cx.fill()});return drawE3({...q.tx,z},color)}
+ if(e.t==='mesh'){const Pw=meshW(e).map(pr3);cx.beginPath();for(const[a,b]of meshEdges(e))if(Pw[a]&&Pw[b]){cx.moveTo(...Pw[a]);cx.lineTo(...Pw[b])}cx.stroke();return}
+ const o=outline(e);if(o){poly(o.P,o.c,z);if(e.ht)poly(o.P,o.c,z+e.ht)}}
 function outline(e){switch(e.t){
  case'line':return{P:[e.a,e.b],c:0};
  case'pline':return{P:e.p,c:!!e.c&&e.p.length>2};
@@ -463,7 +486,9 @@ function outline(e){switch(e.t){
  case'arc':{const P=[],sw=sweep(e),n=Math.max(4,Math.ceil(sw/7.5));for(let i=0;i<=n;i++){const t=(e.a0+sw*i/n)*R;P.push([e.c[0]+e.r*Math.cos(t),e.c[1]+e.r*Math.sin(t)])}return{P,c:0,round:1}}}
  return null}
 function scene(){const F=[],E=[];
- for(const e of D.ents){if(!vis(e))continue;const o=outline(e);if(!o)continue;const z=e.z||0,h=e.ht||0,col=colOf(lay(e.L).c),s=sel.has(e.id);
+ for(const e of D.ents){if(!vis(e))continue;
+  if(e.t==='mesh'){const Pw=meshW(e),col=colOf(lay(e.L).c),s=sel.has(e.id);for(const f of e.f){const p=f.map(i=>Pw[i]).filter(Boolean);if(p.length>=3)F.push({p,col,s})}for(const[a,b]of meshEdges(e))if(Pw[a]&&Pw[b])E.push([Pw[a],Pw[b],col,s,!e.f.length]);continue}
+  const o=outline(e);if(!o)continue;const z=e.z||0,h=e.ht||0,col=colOf(lay(e.L).c),s=sel.has(e.id);
   const B=o.P.map(p=>W3(p,z)),T=h?o.P.map(p=>W3(p,z+h)):null,n=B.length,m=o.c?n:n-1,wire=!T&&!o.c;
   for(let i=0;i<m;i++){const j=(i+1)%n;E.push([B[i],B[j],col,s,wire]);if(T){E.push([T[i],T[j],col,s,wire]);F.push({p:[B[i],B[j],T[j],T[i]],col,s,round:o.round})}}
   if(T){const st=o.round?Math.max(1,Math.floor(n/8)):1;for(let i=0;i<n;i+=st)E.push([B[i],T[i],col,s,0]);if(o.round&&!o.c)E.push([B[n-1],T[n-1],col,s,0])}
@@ -472,7 +497,7 @@ function scene(){const F=[],E=[];
 const hexRgb=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
 function fit3D(){if(!W)return;const{r,u}=basis(),{E}=scene();if(!E.length){V3.x=0;V3.y=0;V3.s=4;return draw()}let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity;for(const[p,q]of E)for(const k of[p,q]){const x=d3(k,r),y=d3(k,u);a=Math.min(a,x);c=Math.max(c,x);b=Math.min(b,y);d=Math.max(d,y)}V3.x=(a+c)/2;V3.y=(b+d)/2;V3.s=Math.min(W/Math.max(c-a,1),H/Math.max(d-b,1))*.8;store();draw()}
 function setView(v){if(v==='top'){VM='top';viewName='top'}else{if(VIEWS[v]){V3.az=VIEWS[v][1];V3.el=VIEWS[v][2]}VM='3d';viewName=v;pts=[];hover=null;fit3D()}
- cv.style.cursor=VM==='top'?'none':'grab';$('tip').hidden=VM==='top'?$('tip').dataset.gone==='1':false;if(VM!=='top')$('tip').textContent='Drag to orbit, middle button or Shift drag to pan, wheel to zoom. Press Top to draw and edit.';
+ cv.style.cursor='none';BAS=null;$('tip').hidden=VM==='top'?$('tip').dataset.gone==='1':false;if(VM!=='top')$('tip').textContent='With Select, drag to orbit and click to pick. Shift drag or middle drag pans, wheel zooms. Drawing tools work here too, on the plane at the current elevation.';
  document.querySelectorAll('#vbar button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===viewName));ui()}
 function render3D(){const dk=dark(),{d,r,u}=basis(),hl=dk?'#7c98ff':'#1240e0';
  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=dk?'#0a0d18':'#ffffff';cx.fillRect(0,0,W,H);
@@ -490,7 +515,10 @@ function render3D(){const dk=dark(),{d,r,u}=basis(),hl=dk?'#7c98ff':'#1240e0';
   cx.lineWidth=1.4;for(const[p,q,c,s,w]of E)if(w){cx.strokeStyle=s?hl:c;cx.beginPath();cx.moveTo(...pr(p));cx.lineTo(...pr(q));cx.stroke()}}
  else{cx.lineWidth=1.2;for(const[p,q,c,s]of E){cx.strokeStyle=s?hl:c;cx.beginPath();cx.moveTo(...pr(p));cx.lineTo(...pr(q));cx.stroke()}}
  const o=[46,H-46];[[[1,0,0],'#e4002b','X'],[[0,1,0],'#178a3a','Y'],[[0,0,1],'#1240e0','Z']].forEach(([v,c,l])=>{const x=d3(v,r)*30,y=-d3(v,u)*30;cx.strokeStyle=c;cx.lineWidth=2;cx.beginPath();cx.moveTo(...o);cx.lineTo(o[0]+x,o[1]+y);cx.stroke();cx.fillStyle=c;cx.font=`600 13px ${TF}`;cx.fillText(l,o[0]+x*1.2-4,o[1]+y*1.2+4)});
- if(!E.length)label('Nothing to show in 3D yet. Draw in Top view and give objects a height.',16,H/2,hl,dk)}
+ for(const e of D.ents)if(vis(e)&&(e.t==='text'||e.t==='dim')){cx.lineWidth=1.2;drawE3(e,sel.has(e.id)?hl:colOf(lay(e.L).c))}
+ if(!E.length)label('Nothing in 3D yet. Draw here or in Top view, and give objects a height.',16,H/2,hl,dk);
+ if(edgeOn())label('This view looks along the drawing plane. Pick another view to draw.',16,70,hl,dk);
+ overlays(dk,dk?'#ff9d45':'#e4002b',hl)}
 function zoom3D(f,sx=W/2,sy=H/2){const ax=(sx-W/2)/V3.s+V3.x,ay=-(sy-H/2)/V3.s+V3.y;V3.s=Math.min(5000,Math.max(5e-4,V3.s*f));V3.x=ax-(sx-W/2)/V3.s;V3.y=ay+(sy-H/2)/V3.s;store();draw()}
 
 /* ---------- panel ---------- */
@@ -499,7 +527,7 @@ function renderPanel(){
  $('layers').innerHTML=D.layers.map((l,i)=>`<div class="lay${l.n===D.cur?' cur':''}"><input type="radio" name="curL" data-i="${i}" data-a="cur" aria-label="Draw on this layer"${l.n===D.cur?' checked':''}><input type="text" value="${esc(l.n)}" data-i="${i}" data-a="name" aria-label="Layer name"${l.n==='0'?' disabled':''}><button class="x" data-i="${i}" data-a="del" title="Delete layer" aria-label="Delete layer"${l.n==='0'?' hidden':''}>×</button><div class="r2"><span class="sw" style="background:${colOf(l.c)}"></span>${colorSel(l.c,`data-i="${i}" data-a="col"`)}<label><input type="checkbox" data-i="${i}" data-a="on"${l.on?' checked':''}> Show</label><label><input type="checkbox" data-i="${i}" data-a="lk"${l.lk?' checked':''}> Lock</label><span class="note">${D.ents.filter(e=>e.L===l.n).length}</span></div></div>`).join('');
  const S=selEnts(),P=$('props');
  if(!S.length){P.innerHTML=`<p class="note">Nothing selected. Click an object, or drag a box: left to right picks what is fully inside, right to left also picks what it touches.</p>`}
- else{const names={line:'Line',pline:'Polyline',circle:'Circle',arc:'Arc',text:'Text',dim:'Dimension'};
+ else{const names={line:'Line',pline:'Polyline',circle:'Circle',arc:'Arc',text:'Text',dim:'Dimension',mesh:'3D mesh'};
   let h=`<div class="fld">Layer<select id="pL">${S.some(e=>e.L!==S[0].L)?'<option value="">Mixed</option>':''}${D.layers.map(l=>`<option${S.every(e=>e.L===l.n)?' selected':''}>${esc(l.n)}</option>`).join('')}</select></div>`;
   if(S.length>1){const c={};S.forEach(e=>c[names[e.t]]=(c[names[e.t]]||0)+1);h=`<p><b>${S.length} objects</b>: ${Object.entries(c).map(([k,v])=>`${v} ${k.toLowerCase()}${v>1?'s':''}`).join(', ')}</p>`+h}
   else{const e=S[0];const kv=[];let ed='';
@@ -508,6 +536,7 @@ function renderPanel(){
    if(e.t==='circle'){kv.push(['Diameter',fmt(e.r*2)],['Circumference',fmt(2*Math.PI*e.r)],['Area',area(Math.PI*e.r*e.r)],['Center',pt(e.c)]);ed=`<label class="fld">Radius<input id="pR" value="${+e.r.toFixed(4)}"></label>`}
    if(e.t==='arc'){kv.push(['Start angle',e.a0.toFixed(2)+'°'],['End angle',e.a1.toFixed(2)+'°'],['Arc length',fmt(e.r*sweep(e)*R)],['Center',pt(e.c)]);ed=`<label class="fld">Radius<input id="pR" value="${+e.r.toFixed(4)}"></label>`}
    if(e.t==='text'){ed=`<label class="fld">Text<input id="pS" value="${esc(e.s)}"></label><label class="fld">Height<input id="pH" value="${+e.h.toFixed(4)}"></label><label class="fld">Rotation°<input id="pRot" value="${+e.rot.toFixed(3)}"></label>`}
+   if(e.t==='mesh'){const zs=e.v.map(q=>q[2]);kv.push(['Vertices',e.v.length],['Faces',e.f.length],['Lowest',fmt(Math.min(...zs))],['Highest',fmt(Math.max(...zs))])}
    if(e.t==='dim'){kv.push(['Measures',fmt(dimG(e).m)]);ed=`<label class="fld">Text height<input id="pH" value="${+e.h.toFixed(4)}"></label>`}
    h=`<p><b>${names[e.t]}</b></p><dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`+ed+h}
   const G=S.filter(e=>GEO.includes(e.t));if(G.length){const same=k=>G.every(e=>(e[k]||0)===(G[0][k]||0))?+((G[0][k]||0).toFixed(4)):'';h+=`<label class="fld">Elevation (3D)<input id="pZ" value="${same('z')}" placeholder="mixed"></label><label class="fld">Height (3D)<input id="pHt" value="${same('ht')}" placeholder="mixed"></label>`}
@@ -547,19 +576,19 @@ $('tools').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 const sp=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 function setCur(sx,sy){mouse={sx,sy};cur=resolve(sx,sy);const p=cur.p;$('xy').textContent=`X ${fmt(p[0])}  Y ${fmt(p[1])}`}
 cv.addEventListener('pointerdown',e=>{const[sx,sy]=sp(e);cv.setPointerCapture(e.pointerId);
- if(VM!=='top'){e.preventDefault();drag=(e.button===1||e.shiftKey||tool==='pan')?{pan3:1,sx,sy,x:V3.x,y:V3.y}:{orb:1,sx,sy,az:V3.az,el:V3.el};cv.style.cursor='grabbing';return}
+ if(VM!=='top'){e.preventDefault();if(e.button===1||e.shiftKey||tool==='pan'){drag={pan3:1,sx,sy,x:V3.x,y:V3.y};return}if(e.button!==0)return;if(tool==='sel'){drag={orb:1,sx,sy,az:V3.az,el:V3.el,moved:0};return}if(edgeOn())return log('This view looks along the drawing plane. Pick an iso view or Top to draw');setCur(sx,sy);feed(cur.p);return}
  if(e.button===1||(e.button===0&&tool==='pan')){e.preventDefault();drag={pan:1,sx,sy,vx:V.x,vy:V.y};return}
  if(e.button!==0)return;
  if(tool==='sel'){drag={sel:1,sx,sy,moved:0};return}
  setCur(sx,sy);feed(cur.p)});
 cv.addEventListener('pointermove',e=>{const[sx,sy]=sp(e);
- if(VM!=='top'){if(drag?.orb){V3.az=drag.az-(sx-drag.sx)*.4;V3.el=Math.max(-89.9,Math.min(89.9,drag.el+(sy-drag.sy)*.4));if(viewName!=='orbit'){viewName='orbit';document.querySelectorAll('#vbar button[data-v]').forEach(b=>b.setAttribute('aria-pressed','false'))}draw()}else if(drag?.pan3){V3.x=drag.x-(sx-drag.sx)/V3.s;V3.y=drag.y+(sy-drag.sy)/V3.s;draw()}return}
+ if(VM!=='top'){if(drag?.orb&&!drag.moved&&Math.hypot(sx-drag.sx,sy-drag.sy)>4)drag.moved=1;if(drag?.orb&&drag.moved){V3.az=drag.az-(sx-drag.sx)*.4;V3.el=Math.max(-89.9,Math.min(89.9,drag.el+(sy-drag.sy)*.4));if(viewName!=='orbit'){viewName='orbit';document.querySelectorAll('#vbar button[data-v]').forEach(b=>b.setAttribute('aria-pressed','false'))}draw()}else if(drag?.pan3){V3.x=drag.x-(sx-drag.sx)/V3.s;V3.y=drag.y+(sy-drag.sy)/V3.s;draw()}else if(!drag){setCur(sx,sy);const h=(tool==='sel'||(tool==='offset'&&!offE))?pickW(toW(sx,sy)):null;hover=h?h.id:null;draw()}return}
  if(drag?.pan){V.x=drag.vx-(sx-drag.sx)/V.s;V.y=drag.vy+(sy-drag.sy)/V.s;mouse={sx,sy};return draw()}
  setCur(sx,sy);
  if(drag?.sel){if(Math.hypot(sx-drag.sx,sy-drag.sy)>4)drag.moved=1;return draw()}
  const h=(tool==='sel'||(tool==='offset'&&!offE))?pickW(toW(sx,sy)):null;hover=h?h.id:null;draw()});
 cv.addEventListener('pointerup',e=>{const[sx,sy]=sp(e);
- if(VM!=='top'){drag=null;cv.style.cursor='grab';store();return}
+ if(VM!=='top'){if(drag?.orb&&!drag.moved){const h=pickW(toW(sx,sy));if(h){if(e.shiftKey){sel.has(h.id)?sel.delete(h.id):sel.add(h.id)}else{sel.clear();sel.add(h.id)}}else if(!e.shiftKey)sel.clear();if(pending&&sel.size)$('pr').textContent=`${TL[pending]}: ${sel.size} selected. Press Enter to continue`;renderPanel()}drag=null;store();draw();return}
  if(drag?.sel){if(drag.moved){if(!e.shiftKey)sel.clear();winSel(toW(drag.sx,drag.sy),toW(sx,sy),sx<drag.sx)}else{const h=pickW(toW(sx,sy));if(h){if(e.shiftKey){sel.has(h.id)?sel.delete(h.id):sel.add(h.id)}else{sel.clear();sel.add(h.id)}}else if(!e.shiftKey)sel.clear()}
   if(pending&&sel.size)$('pr').textContent=`${TL[pending]}: ${sel.size} selected. Press Enter to continue`;renderPanel()}
  if(drag?.pan)store();drag=null;draw()});
@@ -603,7 +632,8 @@ function toDXF(){const o=[],g=(c,v)=>o.push(String(c),typeof v==='number'?num(v)
    case'circle':g(0,'CIRCLE');g(8,L);if(th)g(39,th);P(0,e.c,z);g(40,e.r);break;
    case'arc':g(0,'ARC');g(8,L);if(th)g(39,th);P(0,e.c,z);g(40,e.r);g(50,e.a0);g(51,e.a1);break;
    case'text':text(e,L);break;
-   case'dim':{const q=dimParts(e);q.L.forEach(([a,b])=>line(a,b,L));q.T.forEach(t=>{g(0,'SOLID');g(8,L);P(0,t[0]);P(1,t[1]);P(2,t[2]);P(3,t[2])});text(q.tx,L);break}}}
+   case'mesh':{const P3=(c,q)=>{g(10+c,q[0]);g(20+c,q[1]);g(30+c,q[2])},face=ids=>{g(0,'3DFACE');g(8,L);ids.forEach((i,c)=>P3(c,e.v[i]));if(ids.length===3)P3(3,e.v[ids[2]])};for(const f of e.f){if(f.length<3)continue;if(f.length<=4)face(f);else for(let i=1;i+1<f.length;i++)face([f[0],f[i],f[i+1]])}for(const[a,b]of e.s){g(0,'LINE');g(8,L);P3(0,e.v[a]);P3(1,e.v[b])}break}
+   case'dim':{const q=dimParts(e);q.L.forEach(([a,b])=>line(a,b,L,z));q.T.forEach(t=>{g(0,'SOLID');g(8,L);P(0,t[0]);P(1,t[1]);P(2,t[2]);P(3,t[2])});text(q.tx,L);break}}}
  g(0,'ENDSEC');g(0,'EOF');return o.join('\r\n')+'\r\n'}
 
 /* ---------- DXF read ---------- */
@@ -622,11 +652,12 @@ function readDXF(txt){
   if(c===0&&sec==='TABLES'&&v==='LAYER'){const[m,j]=grab(i);const col=parseInt(m[62]?.[0]??'7');d.layers.push({n:m[2]?.[0]||'0',c:Math.abs(col)||7,on:col>=0?1:0,lk:(parseInt(m[70]?.[0]||'0')&4)?1:0});i=j;continue}
   if(c===0&&sec==='ENTITIES'){const[m,j,seq]=grab(i);const L=lay2(m),Z=f(m,30)*sc,TH=f(m,39)*sc,S=k=>f(m,k)*sc,P2=(a,b)=>[f(m,a)*sc,f(m,b)*sc];
    switch(v){
-    case'LINE':ents.push({t:'line',a:P2(10,20),b:P2(11,21),L,z:Z,ht:TH});break;
+    case'LINE':{const z2=f(m,31)*sc;if(Math.abs(z2-Z)>1e-9)ents.push({t:'mesh',v:[[...P2(10,20),Z],[...P2(11,21),z2]],f:[],s:[[0,1]],L});else ents.push({t:'line',a:P2(10,20),b:P2(11,21),L,z:Z,ht:TH});break}
+    case'3DFACE':{const v=[[...P2(10,20),Z],[...P2(11,21),f(m,31)*sc],[...P2(12,22),f(m,32)*sc],[...P2(13,23),f(m,33)*sc]].filter((p,k,A)=>!k||Math.hypot(p[0]-A[k-1][0],p[1]-A[k-1][1],p[2]-A[k-1][2])>1e-9);if(v.length>2)ents.push({t:'mesh',v,f:[v.map((_,k)=>k)],s:[],L});break}
     case'LWPOLYLINE':{const V2=[];for(const[k,val]of seq){if(k===10)V2.push({x:+val*sc,y:0,b:0});else if(k===20&&V2.length)V2[V2.length-1].y=+val*sc;else if(k===42&&V2.length)V2[V2.length-1].b=+val}const cl=(parseInt(m[70]?.[0]||'0')&1)===1;if(V2.length>1)ents.push({t:'pline',p:vertsToPts(V2,cl),c:cl?1:0,L,z:f(m,38)*sc,ht:TH});break}
-    case'POLYLINE':{const fl=parseInt(m[70]?.[0]||'0');let k=j;const V2=[];while(k<pr.length&&pr[k][0]===0&&pr[k][1]==='VERTEX'){const[vm,vj]=grab(k);if(!(parseInt(vm[70]?.[0]||'0')&128))V2.push({x:f(vm,10)*sc,y:f(vm,20)*sc,b:f(vm,42)});k=vj}
+    case'POLYLINE':{const fl=parseInt(m[70]?.[0]||'0');let k=j;const V2=[],pos=[],FF=[];while(k<pr.length&&pr[k][0]===0&&pr[k][1]==='VERTEX'){const[vm,vj]=grab(k),vf=parseInt(vm[70]?.[0]||'0');if(fl&64){if((vf&192)===192)pos.push([f(vm,10)*sc,f(vm,20)*sc,f(vm,30)*sc]);else if(vf&128){const ix=[71,72,73,74].map(c=>parseInt(vm[c]?.[0]||'0')).filter(i=>i).map(i=>Math.abs(i)-1);if(ix.length>=3)FF.push(ix)}}else if(!(vf&128))V2.push({x:f(vm,10)*sc,y:f(vm,20)*sc,z:f(vm,30)*sc,b:f(vm,42)});k=vj}
      if(pr[k]?.[1]==='SEQEND'){k=grab(k)[1]}
-     if(fl&(16|64)){skip['3D mesh']=(skip['3D mesh']||0)+1}else if(V2.length>1)ents.push({t:'pline',p:vertsToPts(V2,fl&1),c:fl&1?1:0,L,z:Z,ht:TH});i=k;continue}
+     if(fl&64){if(pos.length)ents.push({t:'mesh',v:pos,f:FF.filter(q=>q.every(i=>i<pos.length)),s:[],L})}else if(fl&16){skip['polygon mesh']=(skip['polygon mesh']||0)+1}else if(fl&8&&V2.length>1){const v=V2.map(q=>[q.x,q.y,q.z]),S=[];for(let q=0;q+1<v.length;q++)S.push([q,q+1]);if(fl&1)S.push([v.length-1,0]);ents.push({t:'mesh',v,f:[],s:S,L})}else if(V2.length>1)ents.push({t:'pline',p:vertsToPts(V2,fl&1),c:fl&1?1:0,L,z:Z,ht:TH});i=k;continue}
     case'CIRCLE':ents.push({t:'circle',c:P2(10,20),r:S(40),L,z:Z,ht:TH});break;
     case'ARC':ents.push({t:'arc',c:P2(10,20),r:S(40),a0:f(m,50),a1:f(m,51),L,z:Z,ht:TH});break;
     case'TEXT':case'ATTDEF':{const h72=parseInt(m[72]?.[0]||'0'),useA=h72&&m[11];ents.push({t:'text',p:useA?P2(11,21):P2(10,20),h:S(40)||D.th,s:(m[1]?.[0]||'').replace(/\\U\+([0-9A-Fa-f]{4})/g,(x,h)=>String.fromCharCode(parseInt(h,16))).replace(/%%[cC]/g,'Ø').replace(/%%[dD]/g,'°').replace(/%%[pP]/g,'±'),rot:f(m,50),j:useA&&(h72===1||h72===4)?1:0,L});break}
@@ -639,6 +670,67 @@ function readDXF(txt){
  for(const e of ents)if(!d.layers.some(l=>l.n===e.L))d.layers.push({n:e.L,c:7,on:1,lk:0});
  ents.forEach(e=>{e.id=nid++;if(GEO.includes(e.t)){e.z=e.z||0;e.ht=e.ht||0}});d.ents=ents;d.cur='0';return{d,skip,sc}}
 
+/* ---------- auto dimension ---------- */
+function autoDim(mode){
+ let S=(sel.size?selEnts():D.ents.filter(vis)).filter(e=>e.t!=='dim'&&e.t!=='text');if(!S.length)return log('Nothing to dimension. Draw something or select objects first');
+ const P=[],C=[];
+ for(const e of S){if(e.t==='line')P.push(e.a,e.b);else if(e.t==='pline')P.push(...e.p);else if(e.t==='circle'){C.push(e);P.push(sub(e.c,[e.r,0]),add(e.c,[e.r,0]),sub(e.c,[0,e.r]),add(e.c,[0,e.r]))}else if(e.t==='arc')P.push(...arcEnds(e));else if(e.t==='mesh')e.v.forEach(q=>P.push([q[0],q[1]]))}
+ if(P.length<2)return log('Nothing to dimension');
+ const B=bbPts(P),h=D.th,gap=h*2.4,L=D.layers.some(l=>l.n==='DIMS')?'DIMS':D.cur,out=[],k=v=>Math.round(v*1e4)/1e4;
+ const lowY={},lowX={};for(const p of P){const x=k(p[0]),y=k(p[1]);if(!(x in lowY)||p[1]<lowY[x])lowY[x]=p[1];if(!(y in lowX)||p[0]<lowX[y])lowX[y]=p[0]}
+ const thin=vals=>{vals=[...new Set(vals)].sort((a,b)=>a-b);const o=[vals[0]];for(const v of vals.slice(1,-1))if(v-o[o.length-1]>=h*1.6&&vals[vals.length-1]-v>=h*1.6)o.push(v);o.push(vals[vals.length-1]);return o};
+ let rowY=B[1]-gap,colX=B[0]-gap;
+ if(mode!=='overall'){const X=thin(Object.keys(lowY).map(Number));if(X.length>2){for(let i=0;i+1<X.length;i++)out.push({t:'dim',a:[X[i],lowY[k(X[i])]],b:[X[i+1],lowY[k(X[i+1])]],o:[0,rowY],dir:[1,0],h,L});rowY-=gap}
+  const Y=thin(Object.keys(lowX).map(Number));if(Y.length>2){for(let i=0;i+1<Y.length;i++)out.push({t:'dim',a:[lowX[k(Y[i])],Y[i]],b:[lowX[k(Y[i+1])],Y[i+1]],o:[colX,0],dir:[0,1],h,L});colX-=gap}
+  if(C.length<=40)for(const c of C)out.push({t:'dim',a:sub(c.c,[c.r,0]),b:add(c.c,[c.r,0]),o:[0,c.c[1]+c.r+h*1.2],dir:[1,0],h,L,pre:'Ø'})}
+ if(B[2]-B[0]>1e-9)out.push({t:'dim',a:[B[0],B[1]],b:[B[2],B[1]],o:[0,rowY],dir:[1,0],h,L});
+ if(B[3]-B[1]>1e-9)out.push({t:'dim',a:[B[0],B[1]],b:[B[0],B[3]],o:[colX,0],dir:[0,1],h,L});
+ commit(()=>out.forEach(addE));log(`Auto dimension added ${out.length} dimension${out.length===1?'':'s'}${sel.size?' for the selection':' for the whole drawing'}. Ctrl Z removes them`)}
+
+/* ---------- DWG reading ---------- */
+const LDW_URL='https://cdn.jsdelivr.net/npm/@mlightcad/libredwg-web@0.9.12';
+let LDW=null;
+async function dwgLib(){if(LDW)return LDW;log('Loading the DWG reader (about 8 MB, first time only)...');const m=await import(LDW_URL+'/dist/libredwg-web.js');const lib=await m.LibreDwg.create(LDW_URL+'/wasm');LDW={m,lib};return LDW}
+const mclean=t=>String(t||'').replace(/\\P/g,' ').replace(/\\[A-Za-z][^;\\]*;/g,'').replace(/[{}]/g,'').replace(/\\(.)/g,'$1').replace(/%%[cC]/g,'Ø').replace(/%%[dD]/g,'°').replace(/%%[pP]/g,'±');
+function fromDwg(db){
+ const ents=[],skip={},layers=[],blocks={};
+ for(const l of db.tables?.LAYER?.entries||[])layers.push({n:l.name,c:Math.abs(l.colorIndex)||7,on:(l.off||l.frozen)?0:1,lk:l.locked?1:0});
+ for(const b of db.tables?.BLOCK_RECORD?.entries||[])blocks[b.name]=b;
+ const ms=blocks['*Model_Space']?.handle,u=db.header?.INSUNITS,scl={1:1,2:12,4:1/25.4,5:1/2.54,6:39.37007874}[u]||1;
+ const ID={f:p=>[p.x*scl,p.y*scl,(p.z||0)*scl],rot:0,s:scl},xy=q=>[q[0],q[1]],sk=t=>skip[t]=(skip[t]||0)+1;
+ const nums=o=>Array.isArray(o)?o:Object.values(o||{});
+ const conv=(e,T,inL,depth)=>{if(e.isVisible===false)return;
+  const L=(e.layer==='0'&&inL)?inL:(e.layer||'0'),P=p=>T.f({x:+p.x||0,y:+p.y||0,z:+p.z||0}),th=(+e.thickness||0)*T.s;
+  switch(e.type){
+   case'LINE':{const a=P(e.startPoint),b=P(e.endPoint);if(Math.abs(a[2]-b[2])<1e-9)ents.push({t:'line',a:xy(a),b:xy(b),z:a[2],ht:th,L});else ents.push({t:'mesh',v:[a,b],f:[],s:[[0,1]],L});break}
+   case'LWPOLYLINE':{const z=+e.elevation||0,V=nums(e.vertices).map(v=>{const q=P({x:v.x,y:v.y,z});return{x:q[0],y:q[1],z:q[2],b:+v.bulge||0}}),cl=!!(e.flag&1);if(V.length>1)ents.push({t:'pline',p:vertsToPts(V,cl),c:cl?1:0,z:V[0].z,ht:th,L});break}
+   case'POLYLINE2D':case'POLYLINE3D':case'POLYLINE_PFACE':case'POLYLINE_MESH':{const fl=+e.flag||0,vs=nums(e.vertices),cl=!!(fl&1);
+    if(fl&64||e.type==='POLYLINE_PFACE'){const pos=[],F=[];for(const v of vs){const vf=+v.flag||0;if((vf&192)===192||(vf&64&&!(vf&128)))pos.push(P(v));else if(vf&128){const ix=[v.polyfaceIndex0,v.polyfaceIndex1,v.polyfaceIndex2,v.polyfaceIndex3].filter(i=>i).map(i=>Math.abs(i)-1);if(ix.length>=3)F.push(ix)}}if(pos.length)ents.push({t:'mesh',v:pos,f:F.filter(f=>f.every(i=>i<pos.length)),s:[],L});break}
+    if(fl&16||e.type==='POLYLINE_MESH'){sk('polygon mesh');break}
+    if(e.type==='POLYLINE3D'||fl&8){const v=vs.map(P),S=[];for(let i=0;i+1<v.length;i++)S.push([i,i+1]);if(cl&&v.length>2)S.push([v.length-1,0]);if(v.length>1)ents.push({t:'mesh',v,f:[],s:S,L});break}
+    const z=+e.elevation||0,V=vs.map(v=>{const q=P({x:v.x,y:v.y,z});return{x:q[0],y:q[1],z:q[2],b:+v.bulge||0}});if(V.length>1)ents.push({t:'pline',p:vertsToPts(V,cl),c:cl?1:0,z:V[0].z,ht:th,L});break}
+   case'CIRCLE':{const c=P(e.center);ents.push({t:'circle',c:xy(c),r:e.radius*T.s,z:c[2],ht:th,L});break}
+   case'ARC':{const c=P(e.center);ents.push({t:'arc',c:xy(c),r:e.radius*T.s,a0:((e.startAngle/R+T.rot)%360+360)%360,a1:((e.endAngle/R+T.rot)%360+360)%360,z:c[2],ht:th,L});break}
+   case'TEXT':case'ATTRIB':{const t=typeof e.text==='object'&&e.text?e.text:e,ha=+t.halign||0,useA=ha&&ha!==5&&t.endPoint&&(t.endPoint.x||t.endPoint.y),q=P({...(useA?t.endPoint:t.startPoint),z:0});ents.push({t:'text',p:xy(q),h:(+t.textHeight||1)*T.s,s:mclean(t.text),rot:((+t.rotation||0)/R+T.rot)%360,j:(ha===1||ha===4)?1:0,z:q[2],L});break}
+   case'MTEXT':{const q=P(e.insertionPoint),h=(+e.textHeight||1)*T.s,ap=+e.attachmentPoint||1,row=Math.floor((ap-1)/3),col=(ap-1)%3;ents.push({t:'text',p:[q[0],q[1]-(row===0?h:row===1?h/2:0)],h,s:mclean(e.text),rot:((+e.rotation||0)/R+T.rot)%360,j:col===1?1:0,z:q[2],L});break}
+   case'SOLID':case'TRACE':{const c=[e.corner1,e.corner2,e.corner4||e.corner3,e.corner3].filter(Boolean).map(p=>xy(P({x:p.x,y:p.y,z:0}))).filter((p,i,A)=>!i||dist(p,A[i-1])>1e-9);if(c.length>2)ents.push({t:'pline',p:c,c:1,z:0,ht:0,L});break}
+   case'3DFACE':{const v=[e.corner1,e.corner2,e.corner3,e.corner4].filter(Boolean).map(P).filter((p,i,A)=>!i||Math.hypot(p[0]-A[i-1][0],p[1]-A[i-1][1],p[2]-A[i-1][2])>1e-9);if(v.length>2)ents.push({t:'mesh',v,f:[v.map((_,i)=>i)],s:[],L});break}
+   case'MESH':{const raw=nums(e.vertices);let v=[];if(raw.length&&typeof raw[0]==='object')v=raw.map(P);else{const n=raw.map(Number);for(let i=0;i+2<n.length;i+=3)v.push(P({x:n[i],y:n[i+1],z:n[i+2]}))}const ff=nums(e.faces).map(Number),F=[];for(let i=0;i<ff.length;){const n=ff[i++];if(!(n>0))break;F.push(ff.slice(i,i+n));i+=n}if(v.length)ents.push({t:'mesh',v,f:F.filter(f=>f.every(i=>i<v.length)),s:[],L});break}
+   case'INSERT':{const b=blocks[e.name];if(!b||depth>6){sk('INSERT');break}const bp=b.basePoint||{x:0,y:0,z:0},ip=e.insertionPoint||{x:0,y:0,z:0},rot=+e.rotation||0,xs=+e.xScale||1,ys=+e.yScale||1,zs=+e.zScale||1,c=Math.cos(rot),s=Math.sin(rot);
+    const T2={f:p=>{const x=(p.x-bp.x)*xs,y=(p.y-bp.y)*ys,z=(p.z-(bp.z||0))*zs;return T.f({x:ip.x+x*c-y*s,y:ip.y+x*s+y*c,z:(ip.z||0)+z})},rot:T.rot+rot/R,s:T.s*Math.abs(xs)};
+    for(const be of b.entities||[])if(be.type!=='ATTDEF')conv(be,T2,L,depth+1);for(const a of e.attribs||[])conv(a,T,L,depth);break}
+   case'DIMENSION':{const b=blocks[e.name];if(b)for(const be of b.entities||[])conv(be,T,L,depth+1);else sk('DIMENSION');break}
+   case'POINT':case'VIEWPORT':case'ATTDEF':break;
+   case'3DSOLID':case'SURFACE':case'REGION':case'BODY':sk('3D solid/surface');break;
+   default:sk(e.type)}};
+ for(const e of db.entities||[]){if(ms&&e.ownerBlockRecordSoftId&&e.ownerBlockRecordSoftId!==ms)continue;try{conv(e,ID,null,0)}catch(err){sk('unreadable')}}
+ const d=blank();d.layers=layers.length?layers:[{n:'0',c:7,on:1,lk:0}];if(!d.layers.some(l=>l.n==='0'))d.layers.unshift({n:'0',c:7,on:1,lk:0});
+ for(const e of ents){if(!d.layers.some(l=>l.n===e.L))d.layers.push({n:e.L,c:7,on:1,lk:0});e.id=nid++}
+ d.ents=ents;d.cur='0';return{d,skip,sc:scl}}
+async function openDwg(fl){let lw;try{lw=await dwgLib()}catch(err){throw new Error(inClaude?'the DWG reader is blocked inside Claude. Open the file in the web app version (GitHub Pages or installed), or save it as DXF in AutoCAD':'the DWG reader could not load. Check the internet connection and try again')}
+ const buf=await fl.arrayBuffer(),{m,lib}=lw,dwg=lib.dwg_read_data(buf,m.Dwg_File_Type.DWG);if(!dwg)throw new Error('the file could not be read as DWG');const db=lib.convert(dwg);try{lib.dwg_free(dwg)}catch(e){}return fromDwg(db)}
+
+function loadImported(fl,d,skip,sc,kind){commit(()=>{d.grid=D.grid;d.th=D.th;d.units=D.units;d.prec=D.prec;d.up='z';D=d});const sk=Object.entries(skip).map(([k,v])=>`${v} ${k}`).join(', ');log(`Opened ${fl.name}: ${d.ents.length} objects on ${d.layers.length} layers${sc!==1?', converted to inches':''}${sk?`. Skipped (not supported): ${sk}`:''}${kind==='DWG'?'. Save as DXF when done; AutoCAD opens DXF and can save it back to DWG':''}`);if(d.ents.some(e=>e.t==='mesh'||e.ht))setTimeout(()=>setView('se'),0)}
 /* ---------- files ---------- */
 let DL=null;try{window.claude?.use?.('downloads')?.then(x=>{DL=x}).catch(()=>{})}catch(e){}
 function crc32(u){let crc=-1;for(let i=0;i<u.length;i++){let c=(crc^u[i])&255;for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1;crc=(crc>>>8)^c}return(crc^-1)>>>0}
@@ -663,9 +755,10 @@ $('dCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('dX').val
 $('dClose').onclick=()=>$('dlg').close();
 $('bNew').onclick=()=>{commit(()=>{const k=blank();k.grid=D.grid;k.th=D.th;k.units=D.units;k.prec=D.prec;Object.assign(D,k)});fname='drawing';$('tip').hidden=true;$('tip').dataset.gone='1';V={x:30,y:20,s:Math.max(2,Math.min(W/120,H/80))};setTool('sel');log('New blank drawing. Ctrl Z brings the old one back')};
 $('bOpen').onclick=()=>$('file').click();
-$('file').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;const txt=await fl.text();
- try{if(/\.json$/i.test(fl.name)){const o=JSON.parse(txt),d=o.doc;if(!d||!Array.isArray(d.ents)||!Array.isArray(d.layers))throw new Error('Not a drafting board project');d.ents.forEach(x=>x.id=nid++);commit(()=>{D=Object.assign(blank(),d)});log(`Opened ${fl.name}: ${d.ents.length} objects`)}
-  else{const{d,skip,sc}=readDXF(txt);commit(()=>{d.grid=D.grid;d.th=D.th;d.units=D.units;d.prec=D.prec;d.up='z';D=d});const sk=Object.entries(skip).map(([k,v])=>`${v} ${k}`).join(', ');log(`Opened ${fl.name}: ${d.ents.length} objects on ${d.layers.length} layers${sc!==1?', converted to inches':''}${sk?`. Not supported, skipped: ${sk}`:''}`)}
+$('file').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;
+ try{const isDwg=/\.dwg$/i.test(fl.name);const txt=isDwg?'':await fl.text();if(isDwg||txt.startsWith('AC10')){const{d,skip,sc}=await openDwg(fl);loadImported(fl,d,skip,sc,'DWG')}
+  else if(/\.json$/i.test(fl.name)){const o=JSON.parse(txt),d=o.doc;if(!d||!Array.isArray(d.ents)||!Array.isArray(d.layers))throw new Error('Not a drafting board project');d.ents.forEach(x=>x.id=nid++);commit(()=>{D=Object.assign(blank(),d)});log(`Opened ${fl.name}: ${d.ents.length} objects`)}
+  else{const{d,skip,sc}=readDXF(txt);loadImported(fl,d,skip,sc,'DXF')}
   fname=fl.name.replace(/\.[^.]+$/,'')||'drawing';$('tip').hidden=true;$('tip').dataset.gone='1';sel.clear();setTool('sel');fit()}
  catch(err){log(`Could not open ${fl.name}: ${err.message}`)}};
 function toSVG(){const B=extents()||[0,0,10,10],m=Math.max(B[2]-B[0],B[3]-B[1])*.04+1,x0=B[0]-m,y0=B[1]-m,w=B[2]-B[0]+2*m,h=B[3]-B[1]+2*m,P=PAL.l,o=[];
@@ -677,6 +770,7 @@ function toSVG(){const B=extents()||[0,0,10,10],m=Math.max(B[2]-B[0],B[3]-B[1])*
    case'circle':o.push(`<circle cx="${num(e.c[0])}" cy="${num(-e.c[1])}" r="${num(e.r)}" ${st}/>`);break;
    case'arc':{const[s,t]=arcEnds(e);o.push(`<path d="M${pp(s)}A${num(e.r)} ${num(e.r)} 0 ${sweep(e)>180?1:0} 0 ${pp(t)}" ${st}/>`);break}
    case'text':o.push(txt(e,col));break;
+   case'mesh':for(const[a,b]of meshEdges(e))if(e.v[a]&&e.v[b])o.push(`<line x1="${num(e.v[a][0])}" y1="${num(-e.v[a][1])}" x2="${num(e.v[b][0])}" y2="${num(-e.v[b][1])}" ${st}/>`);break;
    case'dim':{const q=dimParts(e);q.L.forEach(([a,b])=>o.push(`<line x1="${num(a[0])}" y1="${num(-a[1])}" x2="${num(b[0])}" y2="${num(-b[1])}" ${st}/>`));q.T.forEach(t=>o.push(`<polygon points="${t.map(pp).join(' ')}" fill="${col}" stroke="none"/>`));o.push(txt(q.tx,col));break}}}
  return`<svg xmlns="http://www.w3.org/2000/svg" width="${num(w)}in" height="${num(h)}in" viewBox="${num(x0)} ${num(-(y0+h))} ${num(w)} ${num(h)}"><rect x="${num(x0)}" y="${num(-(y0+h))}" width="${num(w)}" height="${num(h)}" fill="#fff"/><g fill="none" stroke-width="${num(w/800)}" stroke-linecap="round" stroke-linejoin="round">${o.join('')}</g></svg>`}
 

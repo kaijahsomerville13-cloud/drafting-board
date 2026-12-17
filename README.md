@@ -15,7 +15,7 @@ There's no build step. Everything is in `index.html`.
 ## Features
 
 - Line, polyline, rectangle, circle, arc and text tools
-- Dimensions (horizontal, vertical, aligned) and a measure tool
+- Dimensions (horizontal, vertical, aligned), a measure tool, and **Auto dim** (`AD`): chain dimensions at every distinct corner, overall sizes and circle diameters for the selection or the whole drawing (`ADO` gives overall sizes only)
 - Move, copy, rotate, mirror, offset, explode, erase, undo and redo
 - Grid and grid snap, object snaps (endpoint, midpoint, center, quadrant, intersection) and ortho
 - An AutoCAD-style command line: `L`, `PL`, `REC`, `C`, `A`, `T`, `DIM`, `MEA`, `M`, `CO`, `RO`, `MI`, `O`, `X`, `E`, `Z`, `TOP`, `ISO`, `FRONT`
@@ -23,10 +23,15 @@ There's no build step. Everything is in `index.html`.
 - Layers with colour, show/hide and lock
 - Lengths shown in decimal inches or feet and inches
 - **3D:** give objects an elevation and a height to extrude them. View them as Iso SE/SW/NE/NW, Front, or orbit freely, shaded or wireframe. Front-elevation drawings can be set so that drawing Y is the height
+- **Draw and edit in iso views:** every drawing and editing tool also works in the iso views. Points land on the drawing plane at the current elevation, with snaps
+- **AutoCAD DWG:** open .dwg files (read only, through [LibreDWG](https://github.com/mlightcad/libredwg-web), loaded from a CDN on first use), then edit them and save as DXF. Lines, polylines, circles, arcs, text, blocks, dimensions, 3D faces, polyface meshes and meshes come in; 3D solids and surfaces (ACIS) are skipped
 - **Files:** save and open DXF (R12, inches; heights are written as DXF thickness), save and open the project as JSON, and export SVG
 
 ## Limits
 
+- DWG files can be opened but not saved. Save as DXF, then open that in AutoCAD and use Save As DWG. DWG reading needs an internet connection the first time, and it doesn't work inside the Claude artifact view.
+- LibreDWG is GPL-3.0 licensed. This app loads it from the jsDelivr CDN at runtime and doesn't bundle it.
+
 - Dimensions are exported to DXF as plain lines, solids and text, not as AutoCAD dimension objects.
-- When a DXF is opened, blocks (INSERT), hatches, splines, ellipses, dimensions and 3D solids are skipped. Polyline arcs (bulges) are turned into short straight segments.
+- When a DXF is opened, blocks (INSERT), hatches, splines, ellipses and dimensions are skipped. Use DWG for those, because the DWG reader expands blocks and dimensions. Polyline arcs (bulges) are turned into short straight segments.
 - 3D uses extrusions (2D shape plus height). It's good for racks, bins and boxes, not for curved or freeform solids.
